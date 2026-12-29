@@ -10,9 +10,6 @@ MIT
 @angular/router
 MIT
 
-@ng-select/ng-select
-MIT
-
 ngx-avatars
 MIT
 The MIT License
