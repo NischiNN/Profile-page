@@ -34,7 +34,7 @@ article {
 }
 .icon { background: var(--lime); }
 article:nth-child(n + 2) .icon { background: #fff; }
-.end { max-width: 30em; margin-top: 52px; color: var(--lime); font-size: clamp(23px, 2.5vw, 34px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.end { margin-top: 52px; color: var(--lime); font-size: clamp(21px, 2vw, 30px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 
 @media (max-width: 900px) {
   .top, .cards { grid-template-columns: minmax(0, 1fr); }

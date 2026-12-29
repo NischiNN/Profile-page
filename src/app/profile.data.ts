@@ -18,7 +18,7 @@ export const caseStudies: CaseStudy[] = [
     icon: 'M12 20s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.2 12 20 12 20zM7 12h3l1.5-3 2 5 1.2-2H17',
     flow: ['New Enquiry', 'Instant Reminder', 'Second Reminder', 'Manager Alert'],
     problem: 'Enquiries came in from Meta ad forms, WhatsApp and the website, and the sales team had to respond to each one immediately.',
-    work: 'I brought every enquiry into Pronnel and automated the follow-up. If a reminder is missed, another goes out by email and browser notification. If there is still no action, the manager is told automatically.',
+    work: 'I brought every enquiry into one CRM and automated the follow-up. If a reminder is missed, another goes out by email and browser notification. If there is still no action, the manager is told automatically.',
     result: 'Marketing, sales and stakeholders each follow progress on their own dashboard.',
     published: true,
   },
@@ -181,7 +181,7 @@ export const path = {
     { before: 'Can we add this feature?', now: 'Do you need a new feature, or can an existing one do it?' },
     { before: 'Is my code working?', now: 'Is your team using it?' },
   ],
-  closing: 'I still ask the developer questions. Knowing both sides helps me promise clients what we can build, and give developers a requirement they can use.',
+  closing: 'I still ask the developer questions. Knowing both sides helps me give clients honest answers and developers clear requirements.',
 };
 
 export const whyMe = {

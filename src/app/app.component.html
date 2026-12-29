@@ -29,7 +29,7 @@
 
   <section class="band" id="clients" *ngIf="stories.length">
     <h2 appReveal>Client Work Across Sectors</h2>
-    <p class="company" appReveal>Different sectors, one Pronnel CRM. I make sure it fits each client’s process, from the first call to tracking and dashboards.</p>
+    <p class="company" appReveal>Different sectors, one CRM platform: Pronnel. I make sure it fits each client’s process, from the first call to tracking and dashboards.</p>
     <div class="cards pairs">
       <article class="card tinted" *ngFor="let s of stories; index as i" [appReveal]="i % 2">
         <p class="draft" *ngIf="!s.published">Draft, hidden on the live site</p>

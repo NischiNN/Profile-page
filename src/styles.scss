@@ -27,7 +27,7 @@ img { display: block; max-width: 100%; }
 
 // Shared by several sections
 .band { padding: clamp(56px, 7vw, 104px) var(--gutter); }
-.company { max-width: 38em; margin-top: 10px; color: var(--soft); font-size: 19px; }
+.company { margin-top: 10px; color: var(--soft); font-size: 19px; }
 .icon {
   display: grid;
   flex: none;

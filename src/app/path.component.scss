@@ -38,7 +38,7 @@ ul span { display: none; }
 .then { border-radius: 22px 22px 22px 4px; background: var(--ink); color: #e6e9d2; }
 .now { border-radius: 22px 22px 4px 22px; background: var(--lime); color: var(--ink); font-weight: 700; }
 svg { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.end { max-width: 34em; margin-top: 40px; font-size: clamp(21px, 2vw, 27px); font-weight: 600; line-height: 1.35; }
+.end { margin-top: 40px; font-size: clamp(19px, 1.55vw, 23px); text-wrap: balance; font-weight: 600; line-height: 1.35; }
 
 @media (max-width: 900px) {
   .why { grid-template-columns: minmax(0, 1fr); }
