@@ -1,0 +1,22 @@
+<section class="band" id="why">
+  <div class="top">
+    <div>
+      <h2 appReveal>Why Choose Me</h2>
+      <p *ngFor="let p of why.story" appReveal>{{ p }}</p>
+    </div>
+    <div class="talk">
+      <blockquote class="then" appReveal><span>What I Thought Then</span>{{ why.then }}</blockquote>
+      <blockquote class="now" [appReveal]="2"><span>What I Ask Now</span>{{ why.now }}</blockquote>
+    </div>
+  </div>
+
+  <div class="cards">
+    <article *ngFor="let c of why.cards; index as i" [appReveal]="i">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="c.icon" /></svg></span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.text }}</p>
+    </article>
+  </div>
+
+  <p class="end" appReveal>{{ why.closing }}</p>
+</section>
