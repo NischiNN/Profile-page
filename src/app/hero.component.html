@@ -1,0 +1,30 @@
+<section class="hero" id="top">
+  <div class="intro">
+    <p class="hello">Hi, I’m Nischitha N</p>
+    <h1>I Turn Client Problems Into Working Products</h1>
+    <p class="role">Product, Project & Business Analysis Professional</p>
+    <p class="lead">I understand the product from the code to the customer call. Follow an example request around my photo, then scroll to see how I do it.</p>
+    <div class="actions">
+      <a class="button" href="#process">See How I Work
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" /></svg>
+      </a>
+      <a class="button outline" href="mailto:nischithan2000@gmail.com">Email Me</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg class="rings" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="292" />
+      <circle cx="300" cy="300" r="250" class="dots" />
+      <circle cx="300" cy="300" r="212" class="disc" />
+    </svg>
+    <img src="./assets/profile-pic/Screenshot_20241208_182311_Chrome.jpg"
+      width="1026" height="1299" alt="Nischitha smiling, in a lime green dress">
+    <ol aria-label="Example of a client request, from call to launch">
+      <li *ngFor="let j of journey; index as i" [style.--n]="i">
+        <strong>{{ j.label }}</strong>
+        <span>{{ j.text }}</span>
+      </li>
+    </ol>
+  </div>
+</section>

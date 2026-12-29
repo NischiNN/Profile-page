@@ -1,0 +1,43 @@
+.stack { display: grid; gap: 28px; margin-top: 44px; }
+.sheet {
+  position: sticky;
+  top: calc(96px + var(--n) * 26px); // Each panel stops a little lower, so the last ones stay visible
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 32px 56px;
+  min-height: 360px;
+  padding: clamp(28px, 4vw, 60px);
+  border-radius: 32px;
+  background: var(--lime);
+  box-shadow: 0 -10px 30px rgba(35, 38, 15, .14);
+  overflow: hidden;
+  &:nth-child(2) { background: var(--clay); color: #fff; }
+  &:nth-child(3) { background: #f2a93b; }
+}
+h3 { margin-top: 26px; font-size: clamp(30px, 3.7vw, 52px); letter-spacing: -.02em; line-height: 1.03; }
+.icon { width: 68px; height: 68px; background: #fff; }
+ul { position: relative; z-index: 1; list-style: none; }
+li {
+  padding: 15px 0;
+  border-top: 1.5px solid;
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 18px;
+  line-height: 1.4;
+  &:first-child { border-top: 0; }
+}
+.mark {
+  position: absolute;
+  right: -50px;
+  bottom: -80px;
+  width: 340px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: .1;
+}
+@media (max-width: 900px) {
+  .mark { display: none; }
+  .sheet { position: relative; top: 0; grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 26px; box-shadow: none; }
+}
+@media (max-height: 640px) { .sheet { position: relative; top: 0; } }

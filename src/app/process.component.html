@@ -1,0 +1,62 @@
+<section class="band" id="process">
+  <h2 appReveal>From First Conversation to Live Use</h2>
+  <p class="note" appReveal>See what each step produces, using an example request for lead follow-up.</p>
+
+  <ol [class.playing]="playing" (mouseenter)="hovered = true" (mouseleave)="hovered = false">
+    <li *ngFor="let s of steps; index as i" [class.active]="i === active">
+      <button type="button" (click)="choose(i)" [attr.aria-current]="i === active ? 'step' : null">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="s.icon" /></svg></span>
+        <span>
+          <strong>{{ s.title }}</strong>
+          {{ s.text }}
+        </span>
+      </button>
+
+      <div class="screen" [ngSwitch]="i">
+        <div class="chat" *ngSwitchCase="0">
+          <h3>Client Call</h3>
+          <p>Leads reach us from ads, WhatsApp and our website.</p>
+          <p class="me">What happens when one is missed?</p>
+          <p>Nobody knows until it is too late.</p>
+          <p class="me">Then the manager should be told automatically.</p>
+        </div>
+        <div class="story" *ngSwitchCase="1">
+          <h3>User Story</h3>
+          <blockquote>As a sales manager, I want to know when a lead is not followed up, so that no enquiry is lost.</blockquote>
+          <h4>Acceptance Criteria</h4>
+          <ul>
+            <li>The salesperson is reminded immediately</li>
+            <li>A second reminder goes out if it is missed</li>
+            <li>The manager is told if there is no action</li>
+          </ul>
+        </div>
+        <div *ngSwitchCase="2">
+          <h3>Task Board</h3>
+          <div class="board">
+            <div><h4>To Do</h4><p>Manager Alert</p></div>
+            <div><h4>In Progress</h4><p>Second Reminder</p><p>Dashboard</p></div>
+            <div><h4>Done</h4><p>Lead Capture</p><p>First Reminder</p></div>
+          </div>
+        </div>
+        <div class="tests" *ngSwitchCase="3">
+          <h3>Test Results</h3>
+          <ul>
+            <li>New lead appears in the CRM <b>Passed</b></li>
+            <li>First reminder is sent <b>Passed</b></li>
+            <li>Second reminder is sent <b class="fixed">Fixed & Retested</b></li>
+            <li>Manager is alerted <b>Passed</b></li>
+          </ul>
+        </div>
+        <div class="tests" *ngSwitchCase="4">
+          <h3>Launch Checklist</h3>
+          <ul>
+            <li>Demo given to the client <b>Done</b></li>
+            <li>Agreed changes added <b>Done</b></li>
+            <li>Dashboards shared <b>Done</b></li>
+            <li>Client is using it <b class="live">Live</b></li>
+          </ul>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>

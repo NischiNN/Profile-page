@@ -1,0 +1,14 @@
+<section class="band" id="experience">
+  <h2 appReveal>One Company, Three Sides of the Product</h2>
+  <p class="company" appReveal>Pronnel Technology, Karnataka | 2022 - Present</p>
+  <div class="stack">
+    <article class="sheet" *ngFor="let r of roles; index as i" [style.--n]="i">
+      <div>
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="r.icon" /></svg></span>
+        <h3>{{ r.title }}</h3>
+      </div>
+      <ul><li *ngFor="let p of r.points">{{ p }}</li></ul>
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="r.icon" /></svg>
+    </article>
+  </div>
+</section>

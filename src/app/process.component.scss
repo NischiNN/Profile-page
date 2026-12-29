@@ -1,0 +1,100 @@
+section { background: var(--ink); color: #fff; }
+.note { margin-top: 12px; color: #d5d9bd; font-size: 19px; }
+ol { position: relative; display: grid; gap: 10px; margin-top: 44px; list-style: none; }
+button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 44%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #d5d9bd;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background .25s;
+  strong { display: block; color: #fff; font-size: 24px; line-height: 1.2; }
+  &:hover { background: #33371b; }
+}
+.icon { background: #454a28; color: var(--lime); transition: background .25s, color .25s; }
+.active > button {
+  background: #3b4020;
+  color: #fff;
+  strong { color: var(--lime); }
+  .icon { background: var(--lime); color: var(--ink); }
+}
+
+.screen {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  align-items: center;
+  width: 51%;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 28px;
+  background: var(--lime);
+  color: var(--ink);
+  visibility: hidden;
+  h3 { margin-bottom: 22px; font-size: 28px; }
+  h4 { margin: 0 0 10px; font-size: 16px; }
+  ul { display: grid; gap: 10px; list-style: none; }
+}
+.active .screen { visibility: visible; }
+.chat p {
+  width: fit-content;
+  max-width: 82%;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  &.me { margin-left: auto; border-radius: 20px 20px 4px 20px; background: var(--ink); color: #fff; }
+}
+blockquote { margin: 0 0 24px; font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; line-height: 1.25; }
+.story li, .tests li { padding: 12px 18px; border-radius: 14px; background: #fff; }
+.tests li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+b { padding: 2px 12px; border-radius: 99px; background: #e4ebad; font-size: 15px; }
+.fixed { background: #f2a93b; }
+.live { background: var(--clay); color: #fff; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  > div { min-height: 210px; padding: 14px 10px; border-radius: 16px; background: #b5c63b; }
+  p { margin-top: 8px; padding: 12px 10px; border-radius: 10px; background: #fff; font-size: 15px; line-height: 1.25; }
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .active .screen > div > *, .active .screen li, .active .board p { animation: show .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .active .screen :nth-child(2) { animation-delay: .1s; }
+  .active .screen :nth-child(3) { animation-delay: .25s; }
+  .active .screen :nth-child(4) { animation-delay: .4s; }
+  .active .screen :nth-child(5) { animation-delay: .55s; }
+  .playing .active > button::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--lime);
+    transform-origin: 0 0;
+    animation: fill 4.5s linear both;
+  }
+  .playing:hover .active > button::after { animation-play-state: paused; }
+}
+@keyframes show { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+// On small screens every step shows its example underneath, so nothing needs tapping.
+@media (max-width: 900px) {
+  ol { gap: 36px; }
+  button, .active > button { width: 100%; padding: 0; border-radius: 0; background: none; cursor: default; color: #d5d9bd; }
+  button strong { color: var(--lime); }
+  .icon { background: var(--lime); color: var(--ink); }
+  .screen { position: static; width: auto; margin-top: 20px; padding: 22px 18px; border-radius: 22px; visibility: visible; }
+  .board > div { min-height: 0; padding: 12px 7px; }
+  .board p { padding: 10px 7px; font-size: 14px; }
+}

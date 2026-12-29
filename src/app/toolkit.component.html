@@ -1,0 +1,33 @@
+<section class="band" id="skills">
+  <h2 appReveal>Skills, Tools & Background</h2>
+  <p class="company" appReveal>What I use to take a requirement from a conversation to a working release.</p>
+
+  <div class="grid">
+    <article *ngFor="let t of toolkit; index as i" [appReveal]="i % 3">
+      <div class="title">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="t.icon" /></svg></span>
+        <h3>{{ t.label }}</h3>
+      </div>
+      <ul><li *ngFor="let item of t.items">{{ item }}</li></ul>
+    </article>
+
+    <article class="education" appReveal>
+      <div class="title">
+        <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c2 2.5 10 2.5 12 0v-4.5M22 9v6" /></svg></span>
+        <h3>Education</h3>
+      </div>
+      <p class="big">Electronics & Communication Engineering</p>
+      <p>Sahyadri College of Engineering and Management, Mangalore</p>
+      <p class="numbers"><span><strong>8/10</strong>GPA</span><span><strong>2018 - 2022</strong>Years</span></p>
+    </article>
+
+    <article class="dance" [appReveal]="1">
+      <svg class="rings" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="290" /><circle cx="300" cy="300" r="225" /><circle cx="300" cy="300" r="160" />
+      </svg>
+      <h3>Away From Work</h3>
+      <p class="big">Professional Classical Dancer</p>
+      <ul><li *ngFor="let h of interests">{{ h }}</li></ul>
+    </article>
+  </div>
+</section>

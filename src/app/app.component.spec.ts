@@ -1,6 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
+import { ContactComponent } from './contact.component';
+import { ExperienceComponent } from './experience.component';
+import { HeroComponent } from './hero.component';
+import { CountUpDirective, RevealDirective, ScrollProgressDirective } from './motion.directives';
+import { ProcessComponent } from './process.component';
+import { ToolkitComponent } from './toolkit.component';
+import { roles } from './profile.data';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -9,7 +16,15 @@ describe('AppComponent', () => {
         RouterTestingModule
       ],
       declarations: [
-        AppComponent
+        AppComponent,
+        HeroComponent,
+        ProcessComponent,
+        ExperienceComponent,
+        ToolkitComponent,
+        ContactComponent,
+        CountUpDirective,
+        RevealDirective,
+        ScrollProgressDirective
       ],
     }).compileComponents();
   });
@@ -20,16 +35,22 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'profile-page'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('profile-page');
-  });
-
-  it('should render title', () => {
+  it('should render the name and every experience area', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('profile-page app is running!');
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('app-hero')?.textContent).toContain('Nischitha N');
+    expect(page.querySelectorAll('#clients .card').length).toBe(fixture.componentInstance.stories.length);
+    expect(page.querySelectorAll('#experience .sheet').length).toBe(roles.length);
+  });
+
+  it('should show the chosen step and stop the automatic tour', () => {
+    const fixture = TestBed.createComponent(ProcessComponent);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelectorAll<HTMLButtonElement>('button')[3].click();
+    fixture.detectChanges();
+    expect(page.querySelector('li.active h3')?.textContent).toBe('Test Results');
+    expect(fixture.componentInstance.playing).toBeFalse();
   });
 });

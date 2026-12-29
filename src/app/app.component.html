@@ -1,66 +1,49 @@
-<div style="height: 100vh;">
-  <div class="w-100 d-flex justify-content-center align-item-center m-0 ap-profile-page-main-body-section">
-    <div class="d-flex justify-content-center align-item-center ap-profile-page-start">
-      <div>
-        <div class="ap-profile-page-bento-grid">
-          <div class="ap-profile-page-profile-picture">
-            <img src="./assets/profile-pic/Screenshot_20241208_182311_Chrome.jpg" alt="Profile Picture" />
-          </div>
-          <div class="ap-profile-page-biography">
-            <h2 class="ap-profile-page-name-section">Nischitha N</h2>
-            <div class="ap-profile-page-sub-section">Angular developer</div>
-            <div class="ap-profile-page-typing-container m-0">
-              Expertise in building dynamic, scalable, and responsive single-page applications.
-            </div>
-          </div>
-          <div class="ap-profile-page-skills">
-            <h2 class="ap-profile-page-common-subheader">Skills</h2>
-            <ul>
-              <li>Angular (versions 2+ to the latest)</li>
-              <li>HTML, CSS, SCSS</li>
-              <li>JavaScript, TypeScript</li>
-              <li>Experienced in using Git Flow for version control</li>
-              <li>Skilled in managing Agile workflows and tracking sprint progress</li>
-            </ul>
-          </div>
-          <div class="ap-profile-page-portfolio">
-            <h2 class="ap-profile-page-common-subheader">Project</h2>
-            <ul>
-              <li>Pronnel : web application</li>
-              <li>My portfolio</li>
-              <!-- <li><a href="#">Project 3</a></li> -->
-            </ul>
-            <h2 class="ap-profile-page-common-subheader">Work profile</h2>
-            <ul>
-              <li>Software Developer at Athmin technology</li>
-            </ul>
-            <h2 class="ap-profile-page-common-subheader">Additional Information</h2>
-            <ul>
-              <li>Professional classical dancer</li>
-              <li>Travelling</li>
-              <li>Reading books</li>
-              <li>Crafting</li>
-              <li>Gardening</li>
-            </ul>
-          </div>
-          <div class="ap-profile-page-contact">
-            <h2 class="ap-profile-page-common-subheader">Contact</h2>
-            <div class="ap-profile-page-contact-section">Email: nischithan2000@gmail.com</div>
-            <div class="ap-profile-page-contact-section">Phone: +91 7338608740</div>
-            <div class="ap-profile-page-contact-section">Linkedin: <a
-                href="https://www.linkedin.com/in/nischitha-n-45999028a"
-                target="_blank">www.linkedin.com/in/nischitha-n-45999028a</a></div>
-            <div class="ap-profile-page-contact-section">GitHub: <a href="https://github.com/NischiNN"
-                target="_blank">github.com/NischiNN</a></div>
+<header class="bar" appScrollProgress>
+  <a class="brand" href="#top">Nischitha N</a>
+  <nav aria-label="Main">
+    <a *ngIf="stories.length" href="#clients">Client Work</a>
+    <a href="#process">How I Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<app-hero></app-hero>
+
+<main>
+  <section class="facts" aria-label="At a Glance">
+    <p *ngFor="let f of facts">
+      <strong><span [appCountUp]="f.value"></span>{{ f.suffix }}</strong>
+      {{ f.text }}
+    </p>
+  </section>
+
+  <section class="band" id="clients" *ngIf="stories.length">
+    <h2 appReveal>Client Work Across Sectors</h2>
+    <p class="company" appReveal>Different sectors, one Pronnel CRM. I make sure it fits each client’s process, from the first call to tracking and dashboards.</p>
+    <div class="cards pairs">
+      <article class="card tinted" *ngFor="let s of stories; index as i" [appReveal]="i % 2">
+        <p class="draft" *ngIf="!s.published">Draft, hidden on the live site</p>
+        <div class="title">
+          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="s.icon" /></svg></span>
+          <div>
+            <h3>{{ s.sector }}</h3>
+            <p class="client">{{ s.client }}</p>
           </div>
         </div>
-      </div>
+        <ol class="flow" aria-label="Process"><li *ngFor="let f of s.flow">{{ f }}</li></ol>
+        <dl>
+          <dt>Problem</dt><dd>{{ s.problem }}</dd>
+          <dt>What I Did</dt><dd>{{ s.work }}</dd>
+          <dt>Result</dt><dd>{{ s.result }}</dd>
+        </dl>
+      </article>
     </div>
-    <div>
-      <div class="ap-profile-page-wave ap-profile-page-wave1"></div>
-      <div class="ap-profile-page-wave ap-profile-page-wave2"></div>
-      <div class="ap-profile-page-wave ap-profile-page-wave3"></div>
-      <div class="ap-profile-page-wave ap-profile-page-wave4"></div>
-    </div>
-  </div>
-</div>
+  </section>
+
+  <app-process></app-process>
+  <app-experience></app-experience>
+  <app-toolkit></app-toolkit>
+</main>
+
+<app-contact></app-contact>

@@ -3,11 +3,25 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { ContactComponent } from './contact.component';
+import { ExperienceComponent } from './experience.component';
+import { HeroComponent } from './hero.component';
+import { CountUpDirective, RevealDirective, ScrollProgressDirective } from './motion.directives';
+import { ProcessComponent } from './process.component';
+import { ToolkitComponent } from './toolkit.component';
 import { AvatarModule } from 'ngx-avatars';
 import { HttpClientModule } from '@angular/common/http';
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    HeroComponent,
+    ProcessComponent,
+    ExperienceComponent,
+    ToolkitComponent,
+    ContactComponent,
+    CountUpDirective,
+    RevealDirective,
+    ScrollProgressDirective
   ],
   imports: [
     BrowserModule,
