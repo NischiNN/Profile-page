@@ -164,7 +164,7 @@ export const interests = ['Travelling', 'Reading', 'Crafting', 'Gardening'];
 
 export const path = {
   why: [
-    'I started by building screens. The more I built, the more I wanted to know who would use them and what problem they would solve.',
+    'I started by building screens, and I saw every request from the coding side. Over time, I wanted to understand the reason behind each one.',
     'Appointment scheduling is a good example. On screen, it is a calendar with working and non-working days. For a clinic, it means patients book when the doctor is available, not at random.',
     'Moving closer to clients let me see that side. I chose this path because I like being there from the first question to the day it goes live.',
   ],
@@ -182,4 +182,19 @@ export const path = {
     { before: 'Is my code working?', now: 'Is your team using it?' },
   ],
   closing: 'I still ask the developer questions. Knowing both sides helps me promise clients what we can build, and give developers a requirement they can use.',
+};
+
+export const whyMe = {
+  story: [
+    'As a developer, I saw things from the coding side, not the client’s. Client meetings felt outside my comfort zone. I often could not see why something new was needed when it could be done another way.',
+    'It was not easy, but I did not give up. I kept learning, and that same question is now one of the most useful things I bring to a client meeting.',
+  ],
+  then: '“Why is this necessary? There is already another way to do it.”',
+  now: '“Why do you need this? Let me check if we already have a way to do it.”',
+  cards: [
+    { title: 'Explore', icon: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5', text: 'I ask questions until I understand the real problem.' },
+    { title: 'Learn', icon: 'M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14', text: 'I pick up what the work needs, from writing BRDs to setting up chatbots and AI calling.' },
+    { title: 'Apply', icon: 'M13 2L4 14h7l-1 8 9-12h-7z', text: 'I use it for real clients in healthcare, education and real estate.' },
+  ],
+  closing: 'You get someone who can talk to your clients, understand your developers and keep learning.',
 };

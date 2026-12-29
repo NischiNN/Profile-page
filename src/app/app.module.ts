@@ -10,6 +10,7 @@ import { CountUpDirective, RevealDirective, ScrollProgressDirective } from './mo
 import { PathComponent } from './path.component';
 import { ProcessComponent } from './process.component';
 import { ToolkitComponent } from './toolkit.component';
+import { WhyComponent } from './why.component';
 import { AvatarModule } from 'ngx-avatars';
 import { HttpClientModule } from '@angular/common/http';
 @NgModule({
@@ -20,6 +21,7 @@ import { HttpClientModule } from '@angular/common/http';
     ExperienceComponent,
     PathComponent,
     ToolkitComponent,
+    WhyComponent,
     ContactComponent,
     CountUpDirective,
     RevealDirective,

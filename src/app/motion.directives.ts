@@ -73,7 +73,7 @@ export class ScrollProgressDirective implements OnInit, OnDestroy {
     const distance = root.scrollHeight - root.clientHeight;
     el.style.setProperty('--progress', String(distance > 0 ? Math.min(root.scrollTop / distance, 1) : 0));
 
-    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav a'));
+    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'));
     const atEnd = distance > 0 && root.scrollTop >= distance - 2;
     const read = links.filter(link => {
       const section = document.getElementById(link.hash.slice(1));
