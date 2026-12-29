@@ -7,6 +7,7 @@ import { ContactComponent } from './contact.component';
 import { ExperienceComponent } from './experience.component';
 import { HeroComponent } from './hero.component';
 import { CountUpDirective, RevealDirective, ScrollProgressDirective } from './motion.directives';
+import { PathComponent } from './path.component';
 import { ProcessComponent } from './process.component';
 import { ToolkitComponent } from './toolkit.component';
 import { AvatarModule } from 'ngx-avatars';
@@ -17,6 +18,7 @@ import { HttpClientModule } from '@angular/common/http';
     HeroComponent,
     ProcessComponent,
     ExperienceComponent,
+    PathComponent,
     ToolkitComponent,
     ContactComponent,
     CountUpDirective,

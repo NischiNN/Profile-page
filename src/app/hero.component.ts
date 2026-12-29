@@ -10,7 +10,7 @@ export class HeroComponent {
   readonly journey = [
     { label: 'Client Call', text: '“We keep missing follow‑ups.”' },
     { label: 'User Story', text: 'As a manager, I want reminders so that no lead is missed.' },
-    { label: 'Test Cases', text: 'Reminder is sent on\u00a0time' },
+    { label: 'Manual Testing', text: 'Reminder is sent on\u00a0time' },
     { label: 'Go Live', text: 'The team is using it' },
   ];
 }

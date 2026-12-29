@@ -28,7 +28,7 @@ export const caseStudies: CaseStudy[] = [
     icon: 'M2 9l10-5 10 5-10 5zM6 11.5V16c2 2.5 10 2.5 12 0v-4.5M22 9v6',
     flow: ['Import Contacts', 'AI Call', 'Sort by Response', 'WhatsApp Message'],
     problem: 'The team needed to call their potential students, sort them by response and still reach those who missed the call.',
-    work: 'I set up automation so that AI calls each imported contact and marks them as interested, not interested or not connected. One feature the client needed was missing, so I took ownership, closed the gap with the team and tested it.',
+    work: 'I set up automation so that AI calls each imported contact and marks them as interested, not interested or not connected. One feature the client needed was missing, so I took ownership, closed the gap with the team and tested it manually.',
     result: 'Contacts who miss the call automatically receive a WhatsApp template message.',
     published: true,
   },
@@ -36,10 +36,10 @@ export const caseStudies: CaseStudy[] = [
     sector: 'Doctors & Clinics',
     client: 'Appointment booking for doctors',
     icon: 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M12 12.5v6M9 15.5h6',
-    flow: ['Patient Asks', 'Chatbot Answers', 'Slot Booked', 'Reminder Sent'],
-    problem: 'Patients needed quick answers and appointments that matched each doctor’s schedule.',
-    work: 'I configured schedule-based booking, WhatsApp and call reminders, and a chatbot that answers from the knowledge base and website. Calls can be transferred to a person when needed.',
-    result: 'Patients are reminded of their visits, and doctors receive a report with their patient count and details.',
+    flow: ['Schedule Defined', 'Open Slots Shown', 'Patient Books', 'Reminder Sent'],
+    problem: 'Patients could pick slots at random, so bookings did not always match the doctor’s working hours. They also needed quick answers.',
+    work: 'I manually tested and documented appointment scheduling, and held sync meetings on it with the team. The clinic defines its working days, non-working days and hours, and patients see only the slots that fit. I also configured WhatsApp and call reminders, call transfer, and a chatbot that answers from the knowledge base and website.',
+    result: 'Patients book within the doctor’s schedule and are reminded of their visits. Doctors receive a report with their patient count and details.',
     published: true,
   },
   {
@@ -80,7 +80,7 @@ export const steps = [
   {
     title: 'Test',
     icon: 'M9 4h6v3H9zM9 5H5v16h14V5h-4M9 14l2 2 4-4',
-    text: 'I write test cases, check against the requirement and follow defects to a fix.',
+    text: 'I test manually against the requirement, document the results and sync with the team until defects are fixed.',
   },
   {
     title: 'Go Live',
@@ -109,11 +109,13 @@ export const roles = [
     ],
   },
   {
-    title: 'Frontend Development & QA',
+    title: 'Frontend Development & Manual Testing',
     icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
     points: [
       'Spent 2 years focused on building web application screens',
       'Fix frontend issues in Angular and TypeScript',
+      'Write test cases, test features manually and document the results',
+      'Hold sync meetings with the team to follow defects through to a fix',
       'Investigate client-reported issues and see them through to a fix',
       'Handle static websites, SEO analysis and online listings',
     ],
@@ -129,7 +131,7 @@ export const toolkit = [
   {
     label: 'Product & Delivery',
     icon: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z',
-    items: ['Agile/Scrum', 'Client Onboarding', 'Product Demos', 'Task Breakdown', 'Stakeholder Communication', 'Test Cases', 'UAT', 'Defect Tracking'],
+    items: ['Agile/Scrum', 'Client Onboarding', 'Product Demos', 'Task Breakdown', 'Stakeholder Communication', 'Sync Meetings', 'Documentation', 'Manual Testing', 'Test Cases', 'UAT', 'Defect Tracking'],
   },
   {
     label: 'CRM & Automation',
@@ -159,3 +161,25 @@ export const toolkit = [
 ];
 
 export const interests = ['Travelling', 'Reading', 'Crafting', 'Gardening'];
+
+export const path = {
+  why: [
+    'I started by building screens. The more I built, the more I wanted to know who would use them and what problem they would solve.',
+    'Appointment scheduling is a good example. On screen, it is a calendar with working and non-working days. For a clinic, it means patients book when the doctor is available, not at random.',
+    'Moving closer to clients let me see that side. I chose this path because I like being there from the first question to the day it goes live.',
+  ],
+  stages: [
+    { title: 'Frontend Development', text: 'I spent 2 years focused on building web application screens.' },
+    { title: 'Manual Testing', text: 'Testing by hand and documenting results taught me to check the requirement, not just the code.' },
+    { title: 'Business Analysis & Onboarding', text: 'I became the primary client contact, gathering requirements and taking clients live.' },
+    { title: 'Product & Project Management', text: 'I now evaluate feature requests and coordinate the team from requirement to release.' },
+  ],
+  questions: [
+    { before: 'How do I build this screen?', now: 'What problem should this solve?' },
+    { before: 'Does it match the design?', now: 'Does it fit how your team works?' },
+    { before: 'Which slots should the calendar show?', now: 'Which days do you work, and when should booking be closed?' },
+    { before: 'Can we add this feature?', now: 'Do you need a new feature, or can an existing one do it?' },
+    { before: 'Is my code working?', now: 'Is your team using it?' },
+  ],
+  closing: 'I still ask the developer questions. Knowing both sides helps me promise clients what we can build, and give developers a requirement they can use.',
+};

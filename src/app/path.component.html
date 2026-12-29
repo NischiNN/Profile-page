@@ -1,0 +1,27 @@
+<section class="band" id="path">
+  <div class="why">
+    <h2 appReveal>From Writing Code to Asking Why</h2>
+    <div appReveal>
+      <h3>Why I Chose This Path</h3>
+      <p *ngFor="let p of path.why">{{ p }}</p>
+    </div>
+  </div>
+
+  <ol class="stairs" aria-label="How I got here">
+    <li *ngFor="let s of path.stages; index as i" [appReveal]="i" [style.--step]="i">
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.text }}</p>
+    </li>
+  </ol>
+
+  <h2 class="ask" appReveal>The Questions Changed Too</h2>
+  <div class="heads" aria-hidden="true"><h3>What I Asked as a Developer</h3><h3>What I Ask Clients Now</h3></div>
+  <ul>
+    <li *ngFor="let q of path.questions" appReveal>
+      <p class="then"><span>As a Developer</span>{{ q.before }}</p>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+      <p class="now"><span>With Clients Now</span>{{ q.now }}</p>
+    </li>
+  </ul>
+  <p class="end" appReveal>{{ path.closing }}</p>
+</section>

@@ -5,6 +5,7 @@ import { ContactComponent } from './contact.component';
 import { ExperienceComponent } from './experience.component';
 import { HeroComponent } from './hero.component';
 import { CountUpDirective, RevealDirective, ScrollProgressDirective } from './motion.directives';
+import { PathComponent } from './path.component';
 import { ProcessComponent } from './process.component';
 import { ToolkitComponent } from './toolkit.component';
 import { roles } from './profile.data';
@@ -20,6 +21,7 @@ describe('AppComponent', () => {
         HeroComponent,
         ProcessComponent,
         ExperienceComponent,
+        PathComponent,
         ToolkitComponent,
         ContactComponent,
         CountUpDirective,
@@ -50,7 +52,7 @@ describe('AppComponent', () => {
     const page = fixture.nativeElement as HTMLElement;
     page.querySelectorAll<HTMLButtonElement>('button')[3].click();
     fixture.detectChanges();
-    expect(page.querySelector('li.active h3')?.textContent).toBe('Test Results');
+    expect(page.querySelector('li.active h3')?.textContent).toBe('Manual Test Results');
     expect(fixture.componentInstance.playing).toBeFalse();
   });
 });

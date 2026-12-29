@@ -88,7 +88,7 @@ nav {
   .cards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  .brand { display: none; }
+  .brand, nav .wide { display: none; }
   nav { flex: 1; justify-content: space-between; gap: 0 10px; font-size: 16px; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .card { padding: 24px; }
