@@ -7,11 +7,12 @@
 
   <div class="inner">
     <div>
-      <h2 appReveal>Hiring? Let’s Talk About the Role</h2>
+      <h2 appReveal>Let’s Connect</h2>
       <p class="lead" appReveal>If you need someone in product, project or business analysis who can talk to clients and understand the code, I would love to hear from you.</p>
       <a class="email" [href]="'mailto:' + email" appReveal>{{ email }}</a>
       <div class="actions">
-        <a class="button" [href]="'mailto:' + email + '?subject=Job%20Opportunity'">Email Me</a>
+        <a class="button" href="./assets/resume/Nischitha-N-Resume.pdf" download>Download Resume</a>
+        <a class="button outline" [href]="'mailto:' + email + '?subject=Job%20Opportunity'">Email Me</a>
         <button class="button outline" type="button" (click)="copy()" aria-live="polite">{{ copyLabel }}</button>
       </div>
     </div>
